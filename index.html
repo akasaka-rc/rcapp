@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>福山赤坂RC 例会アプリ</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F3F5F9;font-family:'Noto Sans JP',sans-serif;color:#16202E;-webkit-text-size-adjust:100%}
+button{font-family:inherit;cursor:pointer}
+.wrap{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.top{background:#fff;padding:16px 20px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #DDE3EC}
+.club{font-size:15px;color:#4A5568}.hello{font-size:22px;font-weight:700}
+.av{width:48px;height:48px;border-radius:24px;background:#1F3A68;color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700}
+main{flex:1;padding:18px 16px 110px;display:flex;flex-direction:column;gap:16px}
+.alert{background:#FFF4DC;border:2px solid #E8A317;border-radius:14px;padding:14px 16px;font-size:19px;font-weight:700;color:#6B4A00}
+.hero{background:#1F3A68;color:#fff;border-radius:20px;padding:22px 20px;display:flex;flex-direction:column;gap:12px}
+.kai{font-size:16px;color:#F4C969;font-weight:700}.date{font-size:30px;font-weight:900;line-height:1.3}
+.prog{font-size:21px;line-height:1.5}.sub{font-size:17px;color:#C9D4E8}
+.card{background:#fff;border-radius:18px;padding:20px 18px;display:flex;flex-direction:column;gap:16px;border:1px solid #DDE3EC}
+.big{height:72px;border-radius:16px;border:none;font-size:24px;font-weight:900;width:100%}
+.mid{height:64px;border-radius:16px;font-size:22px;font-weight:700;width:100%}
+.b-white{background:#fff;color:#1F3A68}.b-line{background:transparent;color:#fff;border:2px solid #fff}
+.b-gold{background:#E8A317;color:#2A1D00;border:none;font-weight:900}
+.b-navy{background:#1F3A68;color:#fff;border:none}
+.b-out{background:#fff;color:#1F3A68;border:2px solid #1F3A68}
+.b-gray{background:#fff;color:#4A5568;border:2px solid #A9B4C6;height:56px;font-size:19px}
+.lab{font-size:19px;font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.opt{height:60px;border-radius:12px;border:2px solid #A9B4C6;background:#fff;color:#16202E;font-size:22px;font-weight:700}
+.opt.on{border:3px solid #1F3A68;background:#1F3A68;color:#fff;font-weight:900}
+textarea,input[type=text]{width:100%;font-family:inherit;font-size:19px;line-height:1.5;padding:12px;border-radius:12px;border:2px solid #A9B4C6}
+.ok{font-size:20px;font-weight:700;color:#1E7A46}
+.err{font-size:18px;font-weight:700;color:#B3261E}
+.muted{font-size:16px;color:#4A5568}
+.done{align-items:center;text-align:center;padding:34px 20px}
+.circle{width:96px;height:96px;border-radius:48px;background:#E3F4EA;display:flex;align-items:center;justify-content:center}
+.stepper{display:flex;align-items:center;justify-content:space-between;background:#F3F5F9;border-radius:16px;padding:10px}
+.stepper button{width:72px;height:72px;border-radius:14px;font-size:36px;font-weight:700}
+.stat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat div{background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;align-items:center;border:1px solid #DDE3EC}
+.stat b{font-size:32px;font-weight:900}
+.namegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 12px;font-size:18px}
+.smile{border-bottom:1px solid #DDE3EC;padding-bottom:12px;display:flex;flex-direction:column;gap:4px}
+.smile b{font-size:18px}.smile span{font-size:18px;line-height:1.6;white-space:pre-wrap}
+nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #DDE3EC}
+nav .in{max-width:520px;margin:0 auto;display:grid;grid-auto-flow:column;grid-auto-columns:1fr;padding:8px 4px 18px}
+nav button{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;color:#4A5568;padding:6px 0}
+nav button.on{color:#1F3A68;font-weight:700}
+.badge{background:#B3261E;color:#fff;border-radius:10px;font-size:13px;padding:0 7px;margin-left:4px}
+.loading{position:fixed;inset:0;background:rgba(243,245,249,.85);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:700;color:#1F3A68;z-index:9}
+.big-read{font-size:26px;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div><div class="club">福山赤坂ロータリークラブ</div><div class="hello" id="hello">読み込み中…</div></div><div class="av" id="av"></div></div>
+  <main id="main"></main>
+</div>
+<nav><div class="in" id="nav"></div></nav>
+<div class="loading" id="loading">読み込み中…</div>
+
+<script>
+var KEY = (new URLSearchParams(location.search).get('m') || '').replace(/[^A-Za-z0-9-]/g,'').slice(0,64);
+var API_URL = 'https://script.google.com/macros/s/AKfycbzwGby5abybppWTTpCpfBgbv4gqkX_F1AmxHLMMtRi55yO6llfUjx6LTCZFTXhmxoBIug/exec';
+var BOOT = null;
+var S = { data: null, screen: 'home', attend: null, kuchi: null, pay: '予納金', text: '', warn: false, survey: null, sAns: [], admin: null, read: false, msg: '' };
+var KUCHI = ['1','2','3','4','5','10','20','30'];
+var ABSENT_TEXT = '所用により欠席いたします。申し訳ございません。';
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function $(id){return document.getElementById(id);}
+function busy(on,t){ $('loading').style.display = on?'flex':'none'; if(t) $('loading').textContent=t; }
+// サーバー呼び出し：まず通常の方法、つながらないとき（Googleの複数ログインなど）は別ルートで再送
+function viaFetch(fn,args,ok,fail){
+  if(!API_URL || !window.fetch){ fail({message:'通信できませんでした。もう一度お試しください。'}); return; }
+  fetch(API_URL,{method:'POST',body:JSON.stringify({api:fn,args:args}),credentials:'omit',redirect:'follow'})
+    .then(function(r){ return r.json(); })
+    .then(function(j){ if(j && j.ok) ok(j.data); else fail({message:(j && j.error) || '通信できませんでした。'}); })
+    .catch(function(){ fail({message:'通信できませんでした。電波の良いところでもう一度お試しください。'}); });
+}
+function rpc(fn,args,ok,fail){ viaFetch(fn,args,ok,fail); }
+function call(fn,args,ok){
+  busy(true,'送信中…');
+  rpc(fn,args,function(d){busy(false); ok(d);},function(e){busy(false); S.msg = (e && e.message) || '通信できませんでした。もう一度お試しください。'; render();});
+}
+function load(){
+  if(!KEY){ busy(false); $('hello').textContent='ようこそ'; $('main').innerHTML='<div class="card"><span class="lab">専用のリンクから開いてください</span><span class="muted">事務局からお送りしたリンク（またはネームプレートのQRコード）から開くと、ご自分の画面になります。</span></div>'; return; }
+  // 画面を開いた時点でサーバーが用意したデータがあれば、それですぐ表示する
+  if(BOOT && BOOT.boot){
+    busy(false); setData(BOOT.boot);
+    if(BOOT.boot.me.staff){ S.screen='admin'; S.admin=BOOT.admin; render(); if(!BOOT.admin) loadAdmin(); }
+    else render();
+    return;
+  }
+  if(BOOT && BOOT.error){ busy(false); $('hello').textContent='ようこそ'; $('main').innerHTML='<div class="card"><span class="err">'+esc(BOOT.error)+'</span></div>'; return; }
+  busy(true,'読み込み中…');
+  rpc('app_boot',[KEY],function(d){ busy(false); setData(d); if(d.me.staff){ go('admin'); } else render(); },
+    function(e){ busy(false); $('hello').textContent='ようこそ'; $('main').innerHTML='<div class="card"><span class="err">'+esc(e.message)+'</span></div>'; });
+}
+function setData(d){ S.data=d; $('hello').textContent=d.me.staff?(d.me.name+' 用の画面'):('こんにちは、'+d.me.name+'さん'); $('av').textContent=d.me.name.slice(0,1); }
+function go(sc){ S.screen=sc; S.msg=''; render(); window.scrollTo(0,0); if(sc==='admin') loadAdmin(); }
+
+function render(){
+  var d=S.data; if(!d) return;
+  var h='';
+  if(S.msg) h+='<div class="card"><span class="err">'+esc(S.msg)+'</span></div>';
+  if(S.screen==='home') h+=homeHtml(d);
+  else if(S.screen==='ask') h+=askHtml(d);
+  else if(S.screen==='smile') h+=smileHtml(d);
+  else if(S.screen==='done') h+=doneHtml(d);
+  else if(S.screen==='surveys') h+=surveysHtml(d);
+  else if(S.screen==='survey') h+=surveyHtml(d);
+  else if(S.screen==='me') h+=meHtml(d);
+  else if(S.screen==='admin') h+=adminHtml();
+  $('main').innerHTML=h;
+  var un = d.surveys.filter(function(s){return !s.answered;}).length;
+  var tabs=[['home','ホーム','<path d="M3 10.5 12 3l9 7.5V21H3z"/>'],['surveys','アンケート'+(un?'<span class="badge">'+un+'</span>':''),'<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/>'],['me','わたし','<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>']];
+  if(d.me.isAdmin) tabs.push(['admin','事務局','<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 9h18M8 2v4M16 2v4"/>']);
+  if(d.me.staff) tabs = tabs.filter(function(t){ return t[0]==='admin' || t[0]==='me'; });
+  $('nav').innerHTML=tabs.map(function(t){var on=(S.screen===t[0]||(t[0]==='home'&&(S.screen==='ask'||S.screen==='smile'||S.screen==='done'))||(t[0]==='surveys'&&S.screen==='survey'));
+    return '<button class="'+(on?'on':'')+'" onclick="go(\''+t[0]+'\')"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+t[2]+'</svg><span>'+t[1]+'</span></button>';}).join('');
+}
+
+function homeHtml(d){
+  var m=d.meeting, a=d.attend, h='';
+  if(!m) return '<div class="card"><span class="lab">予定されている例会はありません</span></div>';
+  if(!a) h+='<div class="alert">まだ出欠のお返事がありません</div>';
+  h+='<div class="hero"><span class="kai">次の例会　第'+esc(m.kai)+'回</span><span class="date">'+esc(m.dateText)+(m.time?'<br>'+esc(m.time)+'〜':'')+'</span>';
+  if(m.program) h+='<span class="prog">'+esc(m.program)+'</span>';
+  if(m.place) h+='<span class="sub" style="color:#fff;font-size:19px">場所：'+esc(m.place)+'</span>';
+  if(m.note) h+='<span class="sub" style="color:#fff;font-size:19px">'+esc(m.note)+'</span>';
+  h+='<span class="sub">出欠の締切：'+esc(m.deadlineText)+(m.closed?'（締切を過ぎています）':'')+'</span>';
+  if(!a){
+    h+='<button class="big b-white" onclick="startAttend(\'出席\')">出席します</button>';
+    if(m.zoomUrl) h+='<button class="mid b-line" onclick="startAttend(\'ZOOM出席\')">ZOOMで出席します</button>';
+    h+='<button class="mid b-line" onclick="startAttend(\'欠席\')">欠席します</button>';
+    h+='<span class="sub" style="font-size:15px;line-height:1.6">※締切以降の欠席のご連絡は、スマイル1口のご協力をお願いします</span>';
+  } else {
+    h+='<div style="background:#fff;color:#16202E;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px">';
+    h+='<span class="ok">✓ '+esc(a.status)+'で回答済み</span><span class="muted">'+(a.smiled?('スマイル '+esc(a.kuchi)+'口・'+esc(a.pay)):'スマイルなし')+'</span>';
+    if(m.smileOk) h+='<button class="mid b-gold" style="height:60px;font-size:20px" onclick="openSmile(\''+esc(a.status)+'\')">'+(a.smiled?'スマイルを直す':'スマイルを送る')+'</button>';
+    ['出席','ZOOM出席','欠席'].filter(function(s){return s!==a.status && (s!=='ZOOM出席'||m.zoomUrl);}).forEach(function(s){
+      h+='<button class="mid b-out" style="height:56px;font-size:19px" onclick="startAttend(\''+s+'\',true)">'+(s==='ZOOM出席'?'ZOOM出席':s)+'に変更する</button>';
+    });
+    h+='</div>';
+  }
+  h+='<span class="sub">現在 '+d.counts.attend+'名が出席予定</span></div>';
+  if(m.zoomUrl){
+    var z = a && a.status==='ZOOM出席';
+    h+='<div class="card" style="gap:10px'+(z?';border:2px solid #1F3A68':'')+'"><span class="lab">ZOOMで参加する'+(z?'（あなたはZOOM出席）':'')+'</span><span class="muted">ZOOMで例会にご参加いただくと出席扱いになります</span>';
+    h+='<a class="mid b-navy" style="display:flex;align-items:center;justify-content:center;text-decoration:none" href="'+esc(m.zoomUrl)+'" target="_blank">ZOOMを開く</a>';
+    if(m.zoomId) h+='<span style="font-size:18px">ミーティングID：'+esc(m.zoomId)+'</span>';
+    if(m.zoomPass) h+='<span style="font-size:18px">パスコード：'+esc(m.zoomPass)+'</span>';
+    h+='</div>';
+  }
+  d.surveys.filter(function(s){return !s.answered;}).forEach(function(s){
+    h+='<button class="card" style="text-align:left;font-family:inherit;cursor:pointer" onclick="openSurvey(\''+esc(s.id)+'\')"><span style="font-size:15px;font-weight:700;color:#B3261E">未回答のアンケート</span><span style="font-size:20px;font-weight:700">'+esc(s.title)+'</span>'+(s.deadlineText?'<span class="muted">締切：'+esc(s.deadlineText)+'</span>':'')+'</button>';
+  });
+  return h;
+}
+function startAttend(st, onlyStatus){
+  if(onlyStatus){ call('app_submit',[KEY,S.data.meeting.label,st,null],function(d){ setData(d); S.attend=st; S.smiled=false; go('done'); }); return; }
+  S.attend=st;
+  if(!S.data.meeting.smileOk){ sendAttend(false); return; }
+  go('ask');
+}
+function openSmile(st){
+  S.attend=st; var a=S.data.attend;
+  S.kuchi = a&&a.smiled ? a.kuchi : null; S.pay = a&&a.pay ? a.pay : '予納金'; S.text=''; S.tmpl = (st==='欠席') ? '定型' : '自由';
+  go('smile');
+}
+function askHtml(d){
+  var h='<div class="card" style="gap:18px">';
+  h+='<span class="ok">✓ '+esc(S.attend)+'</span>';
+  h+='<span style="font-size:26px;font-weight:900;line-height:1.4">スマイルをされますか？</span>';
+  h+='<button class="big b-gold" onclick="openSmile(S.attend)">スマイルをする</button>';
+  h+='<button class="mid b-out" onclick="sendAttend(false)">スマイルはしない</button>';
+  h+='<button class="mid b-gray" onclick="go(\'home\')">戻る</button></div>';
+  return h;
+}
+function smileHtml(d){
+  var h='<div class="card">';
+  h+='<span class="ok">✓ '+esc(S.attend)+'</span>';
+  h+='<span style="font-size:24px;font-weight:900">スマイル</span>';
+  h+='<span class="lab">口数</span><div class="grid4">'+KUCHI.map(function(k){return '<button class="opt '+(S.kuchi===k?'on':'')+'" onclick="S.kuchi=\''+k+'\';keepText();render()">'+k+'口</button>';}).join('')+'</div>';
+  h+='<span class="lab">お支払い</span><div class="grid2">'+['予納金','現金'].map(function(p){return '<button class="opt '+(S.pay===p?'on':'')+'" onclick="S.pay=\''+p+'\';keepText();render()">'+p+'</button>';}).join('')+'</div>';
+  if(S.attend==='欠席'){
+    h+='<span class="lab">スマイルの文面</span><div class="grid2">'+['定型','自由'].map(function(t){return '<button class="opt '+(S.tmpl===t?'on':'')+'" style="font-size:20px" onclick="keepText();S.tmpl=\''+t+'\';render()">'+(t==='定型'?'定型文':'自由に書く')+'</button>';}).join('')+'</div>';
+    if(S.tmpl==='定型') h+='<div style="background:#F3F5F9;border-radius:12px;padding:14px;font-size:19px;line-height:1.6">'+esc(ABSENT_TEXT)+'</div>';
+    else h+='<textarea id="st" rows="5" placeholder="SAAが読み上げます。キーボードのマイクで話して入力もできます">'+esc(S.text)+'</textarea>';
+  } else {
+    var pg=d.meeting.program;
+    if(pg) h+='<div style="background:#F3F5F9;border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px"><span class="muted">本日のプログラム</span><span style="font-size:20px;font-weight:700;line-height:1.5">'+esc(pg)+'</span><button class="mid b-out" style="height:52px;font-size:18px" onclick="addProgram()">この一文を文面に入れる</button></div>';
+    h+='<label class="lab" for="st">スマイルの文面</label><textarea id="st" rows="5" placeholder="SAAが読み上げます。キーボードのマイクで話して入力もできます">'+esc(S.text)+'</textarea>';
+  }
+  h+='<button class="big b-navy" onclick="sendAttend(true)">スマイルを送る</button>';
+  h+='<button class="mid b-gray" onclick="go(S.data.attend?\'home\':\'ask\')">戻る</button></div>';
+  return h;
+}
+function keepText(){ var t=$('st'); if(t) S.text=t.value; }
+function addProgram(){ keepText(); var line='本日のプログラム「'+S.data.meeting.program+'」、どうぞよろしくお願いいたします。'; if(S.text.indexOf(line)<0) S.text = S.text ? (S.text+'\n'+line) : line; render(); var t=$('st'); if(t){ t.focus(); t.setSelectionRange(t.value.length,t.value.length); } }
+function sendAttend(withSmile){
+  keepText();
+  if(!S.attend){ S.warn=true; render(); return; }
+  if(withSmile && !S.kuchi){ S.msg='口数を選んでください'; render(); return; }
+  var text = (withSmile && S.attend==='欠席' && S.tmpl==='定型') ? ABSENT_TEXT : S.text;
+  var smile = withSmile ? {kuchi:S.kuchi, pay:S.pay, text:text} : null;
+  call('app_submit',[KEY,S.data.meeting.label,S.attend,smile],function(d){ setData(d); S.smiled=withSmile; go('done'); });
+}
+function doneHtml(d){
+  var a=d.attend||{};
+  return '<div class="card done"><div class="circle"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E7A46" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div><span style="font-size:28px;font-weight:900">送信しました</span><span style="font-size:20px;line-height:1.6">'+esc(a.status||'')+'　'+(a.smiled?'スマイル '+esc(a.kuchi)+'口・'+esc(a.pay):'スマイルなし')+'<br>ありがとうございました</span><button class="big b-navy" style="font-size:22px" onclick="go(\'home\')">ホームに戻る</button></div>';
+}
+
+function surveysHtml(d){
+  if(!d.surveys.length) return '<div class="card"><span class="lab">今はアンケートはありません</span></div>';
+  return d.surveys.map(function(s){return '<button class="card" style="text-align:left;font-family:inherit;cursor:pointer" onclick="openSurvey(\''+esc(s.id)+'\')"><span style="font-size:15px;font-weight:700;color:'+(s.answered?'#1E7A46':'#B3261E')+'">'+(s.answered?'✓ 回答済み':'未回答')+'</span><span style="font-size:20px;font-weight:700">'+esc(s.title)+'</span>'+(s.deadlineText?'<span class="muted">締切：'+esc(s.deadlineText)+'</span>':'')+'</button>';}).join('');
+}
+function openSurvey(id){
+  var s=S.data.surveys.filter(function(x){return x.id===id;})[0]; if(!s) return;
+  S.survey=id; S.sAns=s.questions.map(function(q,i){ var v=s.answers[i]; if(v) return v; return q.type==='人数'?'0':(q.type==='選択'?'':''); });
+  go('survey');
+}
+function surveyHtml(d){
+  var s=d.surveys.filter(function(x){return x.id===S.survey;})[0]; if(!s) return '';
+  var h='<div class="card"><span style="font-size:24px;font-weight:900;line-height:1.4">'+esc(s.title)+'</span>';
+  if(s.desc) h+='<span class="muted">'+esc(s.desc)+'</span>';
+  if(s.deadlineText) h+='<span class="muted">締切：'+esc(s.deadlineText)+'</span>';
+  s.questions.forEach(function(q,i){
+    h+='<span class="lab">'+esc(q.q)+'</span>';
+    if(q.type==='人数'){ h+='<div class="stepper"><button class="b-gray" style="height:72px" aria-label="1人減らす" onclick="step('+i+',-1)">−</button><span style="font-size:40px;font-weight:900">'+esc(S.sAns[i]||'0')+'人</span><button class="b-navy" aria-label="1人増やす" onclick="step('+i+',1)">＋</button></div>'; }
+    else if(q.type==='記入'){ h+='<textarea id="sa'+i+'" rows="3">'+esc(S.sAns[i])+'</textarea>'; }
+    else { h+='<div class="grid2">'+q.options.map(function(o,j){return '<button class="opt '+(S.sAns[i]===o?'on':'')+'" onclick="pick('+i+','+j+')">'+esc(o)+'</button>';}).join('')+'</div>'; }
+  });
+  h+='<button class="big b-navy" onclick="sendSurvey()">'+(s.answered?'回答を直す':'回答する')+'</button></div>';
+  return h;
+}
+function keepSurveyText(){ document.querySelectorAll('textarea[id^=sa]').forEach(function(t){ S.sAns[+t.id.slice(2)]=t.value; }); }
+function step(i,n){ keepSurveyText(); S.sAns[i]=String(Math.max(0,Math.min(20,(parseInt(S.sAns[i],10)||0)+n))); render(); }
+function pick(i,j){ keepSurveyText(); var s=S.data.surveys.filter(function(x){return x.id===S.survey;})[0]; S.sAns[i]=s.questions[i].options[j]; render(); }
+function sendSurvey(){
+  keepSurveyText();
+  var s=S.data.surveys.filter(function(x){return x.id===S.survey;})[0];
+  for(var i=0;i<s.questions.length;i++){ if(s.questions[i].type==='選択' && !S.sAns[i]){ S.msg='「'+s.questions[i].q+'」を選んでください'; render(); return; } }
+  call('app_answerSurvey',[KEY,S.survey,S.sAns],function(d){ setData(d); S.screen='surveys'; S.msg=''; render(); $('main').insertAdjacentHTML('afterbegin','<div class="card"><span class="ok">✓ 回答しました。ありがとうございました</span></div>'); window.scrollTo(0,0); });
+}
+
+function meHtml(d){
+  var h='<div class="card"><span class="lab">'+esc(d.me.name)+'さん</span>'+(d.me.role?'<span class="muted">'+esc(d.me.role)+'</span>':'')+'</div>';
+  h+='<div class="card"><span class="lab">LINEでお知らせを受け取る</span>';
+  if(d.me.lineLinked) h+='<span class="ok">✓ 連携済みです</span><span class="muted">出欠やアンケートが未回答のときだけ、LINEにお知らせが届きます。</span>';
+  else {
+    h+='<span style="font-size:18px;line-height:1.7">① 下のボタンからクラブのLINEを友だち追加<br>② トークにこの数字を送ってください</span><span style="font-size:48px;font-weight:900;letter-spacing:8px;text-align:center">'+esc(d.me.lineCode)+'</span>';
+    if(d.lineAddUrl) h+='<a href="'+esc(d.lineAddUrl)+'" target="_blank" class="big b-gold" style="display:flex;align-items:center;justify-content:center;text-decoration:none">LINEで友だち追加</a>';
+    else h+='<span class="muted">（LINEの準備中です）</span>';
+  }
+  h+='</div><div class="card"><span class="lab">ホーム画面に追加すると便利です</span><span style="font-size:18px;line-height:1.7">iPhone：下の共有ボタン →「ホーム画面に追加」<br>Android：右上の︙ →「ホーム画面に追加」</span></div>';
+  return h;
+}
+
+function loadAdmin(){ busy(true,'読み込み中…'); rpc('app_admin',[KEY],function(r){busy(false); S.admin=r; render();},function(e){busy(false); S.msg=e.message; render();}); }
+function adminHtml(){
+  var r=S.admin; if(!r) return '';
+  var h='';
+  if(r.sent!=null) h+='<div class="card"><span class="ok">✓ '+r.sent+'名にLINEで通知しました</span></div>';
+  var m=r.meeting;
+  if(m){
+    h+='<div class="card" style="background:#1F3A68;color:#fff;border:none"><span class="kai">事務局・SAA</span><span style="font-size:22px;font-weight:700">第'+esc(m.kai)+'回　'+esc(m.dateText)+'</span></div>';
+    h+='<div class="stat"><div><span class="muted">出席</span><b style="color:#1E7A46">'+m.attend.length+'</b></div><div><span class="muted">欠席</span><b>'+m.absent.length+'</b></div><div style="background:#FFF4DC;border:2px solid #E8A317"><span style="color:#6B4A00">未回答</span><b style="color:#6B4A00">'+m.unanswered.length+'</b></div></div>';
+    if(m.unanswered.length) h+='<button class="mid b-gold" onclick="notify(\'meeting\')" '+(r.lineReady?'':'disabled')+'>未回答の'+m.unanswered.length+'名にLINEで通知する</button>';
+    h+='<span class="muted">'+(r.lineReady?(m.lastNotify?'前回の通知：'+esc(m.lastNotify):'まだ通知していません'):'LINEの設定がまだです')+'　LINE連携済み：'+m.unanswered.filter(function(u){return u.line;}).length+'名（未回答のうち）</span>';
+    h+='<div class="card"><span class="lab">未回答の方</span><span class="muted">名前を押すと、電話で確認した出欠を代わりに入力できます</span><div class="namegrid">'+m.unanswered.map(function(u){return '<button class="opt" style="height:52px;font-size:18px" onclick="proxy(\''+esc(u.name)+'\')">'+esc(u.name)+'</button>';}).join('')+'</div></div>';
+    h+='<div class="card"><div style="display:flex;justify-content:space-between;align-items:baseline"><span class="lab">スマイル読み上げ</span><span class="muted">'+m.smiles.length+'件・'+m.smileTotal+'口</span></div>';
+    h+='<button class="mid b-out" style="height:52px;font-size:18px" onclick="S.read=!S.read;render()">'+(S.read?'文字を元に戻す':'大きな文字にする')+'</button>';
+    h+=m.smiles.map(function(s,i){return '<div class="smile"><b class="'+(S.read?'big-read':'')+'">'+(i+1)+'. '+esc(s.name)+(s.role?'（'+esc(s.role)+'）':'')+'　'+esc(s.kuchi)+'口'+(s.status==='欠席'?'（欠席）':'')+'</b><span class="'+(S.read?'big-read':'')+'">'+esc(s.text)+'</span></div>';}).join('')+'</div>';
+  }
+  r.surveys.forEach(function(s){
+    h+='<div class="card"><span class="lab">'+esc(s.title)+'</span><span class="muted">回答 '+s.answered+'名・未回答 '+s.unanswered.length+'名'+(s.deadlineText?'　締切 '+esc(s.deadlineText):'')+'</span>';
+    if(s.unanswered.length) h+='<button class="mid b-gold" style="font-size:19px" onclick="notify(\'survey\',\''+esc(s.id)+'\')" '+(r.lineReady?'':'disabled')+'>未回答の方にLINEで通知</button>';
+    h+='</div>';
+  });
+  return h;
+}
+function notify(kind,id){ if(!confirm('未回答の方にLINEでお知らせを送ります。よろしいですか？')) return; call('app_adminNotify',[KEY,kind,id||''],function(r){ S.admin=r; render(); window.scrollTo(0,0); }); }
+function proxy(name){
+  var st = prompt(name+'さんの出欠を入力します。\n「出席」または「欠席」と入力してください。');
+  if(st!=='出席' && st!=='欠席') return;
+  call('app_adminSetAttend',[KEY,name,st],function(r){ S.admin=r; render(); });
+}
+load();
+</script>
+</body>
+</html>
